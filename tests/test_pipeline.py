@@ -89,8 +89,8 @@ def test_debate_objections_are_answered_and_change_scores(pipe):
     assert sum(d["agent_weights"].values()) == pytest.approx(1.0, abs=0.01)
 
 
-@pytest.mark.skipif(not (REF_DIR.exists() and Path("D:/innovation/FDE_agenticVLM/models/detector/yolox_tiny.onnx").exists()),
-                    reason="needs the local YOLOX ONNX model and the reference photos")
+@pytest.mark.skipif(not ((REF_DIR / "venice.jpg").exists() and Path("D:/innovation/FDE_agenticVLM/models/detector/yolox_tiny.onnx").exists()),
+                    reason="needs the local YOLOX ONNX model and your own venice.jpg in data/input_image_reference/")
 def test_real_yolox_finds_boats_in_venice_photo():
     from travel_reco.vlm.detector import YoloxOnnxDetector
     det = YoloxOnnxDetector("D:/innovation/FDE_agenticVLM/models/detector/yolox_tiny.onnx")
