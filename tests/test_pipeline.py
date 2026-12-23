@@ -8,7 +8,8 @@ from travel_reco.schemas import TripRequest
 from travel_reco.vlm import ImageAnalyzer
 from travel_reco.vlm.base import BaseVLM, normalize_tags
 
-REF_DIR = Path(__file__).resolve().parent.parent / "data" / "input_image_reference"
+ROOT = Path(__file__).resolve().parent.parent
+REF_DIR = ROOT / "data" / "input_image_reference"
 
 
 def test_budget_flight_and_avoid_constraints_hold(pipe):
@@ -89,10 +90,10 @@ def test_debate_objections_are_answered_and_change_scores(pipe):
     assert sum(d["agent_weights"].values()) == pytest.approx(1.0, abs=0.01)
 
 
-@pytest.mark.skipif(not ((REF_DIR / "venice.jpg").exists() and Path("D:/innovation/FDE_agenticVLM/models/detector/yolox_tiny.onnx").exists()),
-                    reason="needs the local YOLOX ONNX model and your own venice.jpg in data/input_image_reference/")
+@pytest.mark.skipif(not ((REF_DIR / "venice.jpg").exists() and (ROOT / "models" / "detector" / "yolox_tiny.onnx").exists()),
+                    reason="needs the bundled YOLOX ONNX model and your own venice.jpg in data/input_image_reference/")
 def test_real_yolox_finds_boats_in_venice_photo():
     from travel_reco.vlm.detector import YoloxOnnxDetector
-    det = YoloxOnnxDetector("D:/innovation/FDE_agenticVLM/models/detector/yolox_tiny.onnx")
+    det = YoloxOnnxDetector(ROOT / "models" / "detector" / "yolox_tiny.onnx")
     labels = {d.label for d in det.detect(REF_DIR / "venice.jpg")}
     assert "boat" in labels

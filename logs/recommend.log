@@ -1,2 +1,2 @@
-2026-12-23 19:43:34,705 | INFO    | pipeline               | [dc161079] intent(llm): themes={'culture': 0.6, 'food': 0.4} budget=None days=6 month=6 from=AMS | history=0
-2026-12-23 19:43:34,720 | INFO    | debate                 | debate: 27 arguments, winner=Istanbul (pre-debate Istanbul) confidence=low
+2026-12-23 20:22:50,579 | INFO    | pipeline               | [c17233ed] intent(llm): themes={'culture': 0.6, 'food': 0.4} budget=None days=6 month=6 from=AMS | history=0
+2026-12-23 20:22:50,595 | INFO    | debate                 | debate: 25 arguments, winner=Istanbul (pre-debate Istanbul) confidence=low

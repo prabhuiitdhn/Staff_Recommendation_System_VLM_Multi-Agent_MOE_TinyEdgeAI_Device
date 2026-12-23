@@ -67,7 +67,7 @@ python -m travel_reco.cli build-real-catalogue     # one real photo per destinat
 
 Backends (`configs/default.yaml`, env overrides `TRAVEL_RECO_*`): LLM `mock | ollama | openai` (per-agent routing under `llm.per_agent`);
 query-photo VLM `mock | smolvlm_onnx`; detector `mock | yolox_onnx | none`. Model files are read from `vlm.models_dir`
-(default `D:/innovation/FDE_agenticVLM/models`, i.e. the SmolVLM folder `models/vlm/SmolVLM-256M-Instruct`; never downloaded).
+(default `models/` inside this repo: `models/vlm/SmolVLM-256M-Instruct` + `models/detector/yolox_tiny.onnx`, bundled with Git LFS; never downloaded).
 `vlm.allow_huggingface: false` (default) keeps everything local; huggingface.co is never contacted. Set `TRAVEL_RECO_REAL_DIR` to keep the real sample on another drive.
 Debate: `debate.mode: auto | always | off`. Tuned gate weights: `configs/tuned_weights.yaml` (delete it to use the hand-set ones).
 
@@ -115,5 +115,5 @@ the real Amba SDK binding and the ONNX-to-flexibin script are unverified until r
 ## Troubleshooting
 
 - `numpy 2` / `_ARRAY_API not found` warnings in the base interpreter: use the Marigold environment (numpy 1.26).
-- Models not found: the VLM files are read from **`D:\innovation\FDE_agenticVLM\models\vlm\SmolVLM-256M-Instruct`** (the SmolVLM ONNX + tokenizer folder) and the detector from `D:\innovation\FDE_agenticVLM\models\detector\yolox_tiny.onnx`. This is the default in `configs/default.yaml` (`vlm.models_dir` + `vlm.vlm_dir`); change it there, or set env `TRAVEL_RECO_MODELS_DIR`. The Amba simulator uses the same folder via `sim.model_dir` in `amba/amba_config.yaml` (env `AMBA_SIM_MODEL_DIR`). Nothing is ever downloaded.
+- Models not found: the VLM files are bundled in **`models/vlm/SmolVLM-256M-Instruct`** (SmolVLM ONNX + tokenizer) and the detector in `models/detector/yolox_tiny.onnx`; see `models/README.md`. After cloning run `git lfs install` and `git lfs pull` if the `.onnx` files are only a few hundred bytes (LFS pointers). To use another folder set `vlm.models_dir` in `configs/default.yaml` or env `TRAVEL_RECO_MODELS_DIR` (the folder that contains `vlm/` and `detector/`). The Amba simulator reads the same folder via `sim.model_dir` in `amba/amba_config.yaml` (relative to the repo root; env `AMBA_SIM_MODEL_DIR`). Nothing is ever downloaded.
 - Windows console shows `?` instead of symbols: `set PYTHONIOENCODING=utf-8`.

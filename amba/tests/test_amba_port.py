@@ -13,7 +13,7 @@ from amba.amba_config import load_config  # noqa: E402
 from amba.decision_router import DecisionRouter, Detection, severity_from_detections  # noqa: E402
 from amba.flexi_backend import FlexiModule  # noqa: E402
 
-MODEL_DIR = Path("D:/innovation/FDE_agenticVLM/models/vlm/SmolVLM-256M-Instruct")
+MODEL_DIR = ROOT / "models" / "vlm" / "SmolVLM-256M-Instruct"
 PHOTO = ROOT / "data" / "input_image_reference" / "venice.jpg"
 needs_models = pytest.mark.skipif(not (MODEL_DIR / "onnx").exists() or not PHOTO.exists(),
                                   reason="local SmolVLM ONNX files / photo missing")

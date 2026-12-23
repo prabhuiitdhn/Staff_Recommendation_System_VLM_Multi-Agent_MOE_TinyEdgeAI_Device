@@ -19,7 +19,7 @@ vlm:
   catalogue_detector_backend: mock
   # Folder holding detector/yolox_tiny.onnx and vlm/SmolVLM-256M-Instruct/onnx/*.onnx (never downloaded).
   # Override with env TRAVEL_RECO_MODELS_DIR (Docker: mount it at /models).
-  models_dir: D:/innovation/FDE_agenticVLM/models
+  models_dir: models
   detector_file: detector/yolox_tiny.onnx
   vlm_dir: vlm/SmolVLM-256M-Instruct
   embed_variant: _int8       # fp32 vision + int8 embeddings + q4 decoder (best on CPU / tiny boards)

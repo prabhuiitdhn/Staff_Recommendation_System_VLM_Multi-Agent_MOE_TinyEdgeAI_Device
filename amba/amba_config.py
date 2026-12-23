@@ -123,6 +123,9 @@ def load_config(path: str | Path | None = None) -> AmbaConfig:
             cfg.paths[key] = env[var]          # env wins over the file, like EnvOr() in the C++ code
     if env.get("AMBA_SIM_MODEL_DIR"):
         cfg.sim["model_dir"] = env["AMBA_SIM_MODEL_DIR"]
+    md = Path(str(cfg.sim.get("model_dir", "")))
+    if md.parts and not md.is_absolute():
+        cfg.sim["model_dir"] = str(HERE.parent / md)     # relative paths are relative to the repo root
     return cfg
 
 

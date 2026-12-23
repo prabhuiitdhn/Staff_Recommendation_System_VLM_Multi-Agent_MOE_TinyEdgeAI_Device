@@ -46,7 +46,7 @@ paths:
 
 # Host simulator inputs (used only when backend: onnx_sim). Env: AMBA_SIM_MODEL_DIR
 sim:
-  model_dir: D:/innovation/FDE_agenticVLM/models/vlm/SmolVLM-256M-Instruct   # folder with onnx/ and tokenizer.json
+  model_dir: models/vlm/SmolVLM-256M-Instruct   # folder with onnx/ and tokenizer.json (relative to the repo root; or an absolute path)
   vision_variant: ""          # onnx/vision_encoder{variant}.onnx
   embed_variant: "_int8"      # onnx/embed_tokens{variant}.onnx
   decoder_variant: "_q4"      # onnx/decoder_model_merged{variant}.onnx
