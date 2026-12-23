@@ -23,3 +23,6 @@ data/generated/images_real/
 # regenerable: python -m travel_reco.cli generate-data
 data/generated/
 outputs/*.flag
+
+# the pasted Hugging Face folder carries its own .gitattributes; ours (root) is the one that applies
+models/vlm/*/.gitattributes
