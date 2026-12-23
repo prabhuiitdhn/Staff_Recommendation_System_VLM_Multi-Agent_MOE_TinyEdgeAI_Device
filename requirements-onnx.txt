@@ -1,0 +1,6 @@
+# On-device vision models (SmolVLM-256M ONNX + YOLOX ONNX). Tested with onnxruntime 1.23, transformers 4.47, tokenizers 0.21.
+# transformers is only used for the tokenizer / image preprocessing (AutoProcessor, local files only).
+-r requirements.txt
+onnxruntime>=1.17
+transformers>=4.46
+tokenizers>=0.20

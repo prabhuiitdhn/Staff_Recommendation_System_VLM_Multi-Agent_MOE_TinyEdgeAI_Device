@@ -1,0 +1,16 @@
+2026-12-23 19:43:51,933 | INFO    | demo                   | === Warm user (Amsterdam), history + text
+2026-12-23 19:43:51,940 | INFO    | pipeline               | [15db558e] intent(llm): themes={'beach': 0.67, 'food': 0.33} budget=2500.0 days=7 month=6 from=AMS | history=7
+2026-12-23 19:43:51,955 | INFO    | demo                   | === Cold user from Bengaluru, INR budget, constraints
+2026-12-23 19:43:51,961 | INFO    | pipeline               | [ee02435c] intent(llm): themes={'beach': 0.67, 'food': 0.33} budget=989.9999999999999 days=5 month=11 from=BLR | history=0
+2026-12-23 19:43:51,983 | INFO    | demo                   | === Reference photos of Venice (real SmolVLM + YOLOX): 'I want to visit this city, same price, optimised cost'
+2026-12-23 19:43:58,305 | INFO    | pipeline               | [5ea65586] intent(llm): themes={'culture': 0.6, 'food': 0.4} budget=None days=6 month=6 from=AMS | history=0
+2026-12-23 19:43:58,328 | INFO    | debate                 | debate: 27 arguments, winner=Vienna (pre-debate Istanbul) confidence=low
+2026-12-23 19:43:58,339 | INFO    | demo                   | === Reference photo of a synthetic catalogue-style scene (mock VLM)
+2026-12-23 19:43:58,343 | INFO    | pipeline               | [734d41f6] intent(llm): themes={'nature': 0.6, 'family': 0.4} budget=3510.0 days=7 month=1 from=LHR | history=0
+2026-12-23 19:43:58,359 | INFO    | debate                 | debate: 36 arguments, winner=Kerala (pre-debate Kerala) confidence=high
+2026-12-23 19:43:58,371 | INFO    | demo                   | === Family trip, cost-sensitive
+2026-12-23 19:43:58,371 | INFO    | pipeline               | [53073e47] intent(llm): themes={'beach': 0.67, 'family': 0.33} budget=4000.0 days=6 month=7 from=FRA | history=0
+2026-12-23 19:43:58,384 | INFO    | demo                   | === Prompt-injection attempt
+2026-12-23 19:43:58,384 | WARNING | pipeline               | [c7dbe249] request blocked: Request looks like a prompt-injection attempt and was blocked.
+2026-12-23 19:43:58,384 | INFO    | demo                   | === Unrealistic budget (graceful relaxation)
+2026-12-23 19:43:58,386 | INFO    | pipeline               | [4360af18] intent(llm): themes={'culture': 0.67, 'food': 0.33} budget=55.0 days=10 month=3 from=BOM | history=0

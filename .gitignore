@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.vscode/
+*.egg-info/
+
+# model weights are never committed (set vlm.models_dir in configs/default.yaml)
+*.onnx
+*.flexibin
+*.safetensors
+models/
+
+# real photos: your own reference photos and the Places365 sample (separate licences) stay local
+data/input_image_reference/*
+!data/input_image_reference/README.md
+data/real/
+data/generated/images_real/
+
+# regenerable: python -m travel_reco.cli generate-data
+data/generated/
+outputs/*.flag

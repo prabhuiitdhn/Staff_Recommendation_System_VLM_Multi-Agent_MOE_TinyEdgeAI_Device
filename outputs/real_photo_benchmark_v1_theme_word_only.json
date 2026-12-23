@@ -1,0 +1,209 @@
+{
+  "n": 160,
+  "per_theme": 20,
+  "chance": 0.125,
+  "accuracy": {
+    "vlm": 0.15,
+    "detector": 0.09375,
+    "fused": 0.1625
+  },
+  "per_theme_accuracy_fused": {
+    "beach": 0.05,
+    "culture": 1.0,
+    "nightlife": 0.0,
+    "nature": 0.1,
+    "food": 0.1,
+    "adventure": 0.0,
+    "shopping": 0.05,
+    "family": 0.0
+  },
+  "confusion_fused": [
+    [
+      1,
+      19,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      20,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      19,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      18,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      18,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      20,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      17,
+      0,
+      0,
+      2,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      19,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "themes": [
+    "beach",
+    "culture",
+    "nightlife",
+    "nature",
+    "food",
+    "adventure",
+    "shopping",
+    "family"
+  ],
+  "samples": [
+    {
+      "file": "Places365_val_00004711.jpg",
+      "category": "lagoon",
+      "label": "beach",
+      "caption": "In the foreground we can see the grass, water, trees, and the sky.",
+      "objects": [],
+      "pred_fused": "culture"
+    },
+    {
+      "file": "Places365_val_00030712.jpg",
+      "category": "beach",
+      "label": "beach",
+      "caption": "In the foreground of the picture, there is a water body, a house, a tower, a blue sky.",
+      "objects": [],
+      "pred_fused": "culture"
+    },
+    {
+      "file": "Places365_val_00006169.jpg",
+      "category": "art_gallery",
+      "label": "culture",
+      "caption": "A man in a black hat looking at a display of masks.",
+      "objects": [
+        "person"
+      ],
+      "pred_fused": "culture"
+    },
+    {
+      "file": "Places365_val_00011966.jpg",
+      "category": "pub/indoor",
+      "label": "nightlife",
+      "caption": "The crowd is in the dark.",
+      "objects": [
+        "person"
+      ],
+      "pred_fused": "culture"
+    },
+    {
+      "file": "Places365_val_00032615.jpg",
+      "category": "waterfall",
+      "label": "nature",
+      "caption": "In the background we can see waterfall, trees, plants, grass, water and sky.",
+      "objects": [],
+      "pred_fused": "culture"
+    },
+    {
+      "file": "Places365_val_00031076.jpg",
+      "category": "bakery/shop",
+      "label": "food",
+      "caption": "In the foreground i can see a food item in a glass dish.",
+      "objects": [
+        "bowl"
+      ],
+      "pred_fused": "food"
+    },
+    {
+      "file": "Places365_val_00003019.jpg",
+      "category": "delicatessen",
+      "label": "food",
+      "caption": "Room.",
+      "objects": [
+        "person"
+      ],
+      "pred_fused": "culture"
+    },
+    {
+      "file": "Places365_val_00018471.jpg",
+      "category": "raft",
+      "label": "adventure",
+      "caption": "There is a mountain in the background. There is a lake in the foreground. There are people on a kayak in the lake.",
+      "objects": [
+        "person",
+        "boat"
+      ],
+      "pred_fused": "culture"
+    },
+    {
+      "file": "Places365_val_00000523.jpg",
+      "category": "bazaar/outdoor",
+      "label": "shopping",
+      "caption": "There are some fruits and vegetables on the street.",
+      "objects": [
+        "person"
+      ],
+      "pred_fused": "culture"
+    },
+    {
+      "file": "Places365_val_00035161.jpg",
+      "category": "campsite",
+      "label": "family",
+      "caption": "The blue tent is pitched in the forest and there is a fire in the center.",
+      "objects": [
+        "umbrella"
+      ],
+      "pred_fused": "culture"
+    }
+  ]
+}

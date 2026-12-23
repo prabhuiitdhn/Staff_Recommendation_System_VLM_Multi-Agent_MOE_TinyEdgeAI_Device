@@ -1,0 +1,61 @@
+# Default configuration. Override with --config or env vars (TRAVEL_RECO_LLM_BACKEND=ollama ...).
+llm:
+  backend: mock              # mock (offline, deterministic) | ollama | openai
+  model: qwen2.5:3b
+  base_url: http://localhost:11434
+  temperature: 0.2
+  # Route each expert/agent to its own model. Uncomment after `ollama pull <model>`:
+  # per_agent:
+  #   intent:   {backend: ollama, model: "qwen2.5:3b"}
+  #   cost:     {backend: ollama, model: "qwen2.5:3b"}
+  #   composer: {backend: ollama, model: "llama3.1:8b"}
+
+vlm:
+  # Query-photo understanding. mock = offline, deterministic; smolvlm_onnx / yolox_onnx = real on-device models.
+  backend: mock              # mock | smolvlm_onnx
+  detector_backend: mock     # mock | yolox_onnx | none
+  # Catalogue photos in this repo are synthetic, so they are analysed by the mock analyzer.
+  catalogue_backend: mock
+  catalogue_detector_backend: mock
+  # Folder holding detector/yolox_tiny.onnx and vlm/SmolVLM-256M-Instruct/onnx/*.onnx (never downloaded).
+  # Override with env TRAVEL_RECO_MODELS_DIR (Docker: mount it at /models).
+  models_dir: D:/innovation/FDE_agenticVLM/models
+  detector_file: detector/yolox_tiny.onnx
+  vlm_dir: vlm/SmolVLM-256M-Instruct
+  embed_variant: _int8       # fp32 vision + int8 embeddings + q4 decoder (best on CPU / tiny boards)
+  decoder_variant: _q4
+  detector_conf: 0.30
+  detector_weight: 0.25      # detector share in the fused image vibe (VLM gets 1 - this)
+  # false (default) = local files only, huggingface.co is never contacted. true = allowed to fetch missing
+  # tokenizer/processor files from the hub. Env override: TRAVEL_RECO_ALLOW_HF=1
+  allow_huggingface: false
+
+gate:
+  adaptive: true
+  base_weights: {interest: 0.30, collab: 0.20, cost: 0.25, context: 0.15, vision: 0.10}
+
+pipeline:
+  candidate_pool: 40
+  top_k: 5
+  mmr_lambda: 0.80
+  max_per_country: 2
+  budget_tolerance: 1.0
+  flex_months: 1
+  explain_top_n: 3
+
+debate:
+  mode: auto                 # auto = debate when reference photos are present | always | off
+  top_n: 6
+  champion_bonus: 0.20
+  objection_penalty: 0.60
+  llm_voice: false           # true: each agent's LLM (see llm.per_agent) words its own turn
+
+guardrails:
+  max_query_chars: 600
+  min_budget_per_person_eur: 150
+  injection_block_threshold: 2
+
+data:
+  data_dir: data/generated
+  n_users: 400
+  seed: 42

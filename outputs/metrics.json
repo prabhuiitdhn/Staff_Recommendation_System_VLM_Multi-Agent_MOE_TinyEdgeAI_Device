@@ -1,0 +1,183 @@
+{
+  "intent_accuracy": {
+    "days": 1.0,
+    "month": 1.0,
+    "budget": 1.0,
+    "origin": 1.0,
+    "travelers": 1.0
+  },
+  "vision_top1_accuracy": {
+    "vlm": 1.0,
+    "det": 0.9761904761904762,
+    "fused": 1.0
+  },
+  "latency_ms": {
+    "guard_input_p50_ms": 0.042,
+    "intent_p50_ms": 0.3575,
+    "quotes_candidates_p50_ms": 1.0335,
+    "experts_p50_ms": 1.2375,
+    "gate_p50_ms": 0.104,
+    "guard_output_p50_ms": 0.035,
+    "rank_p50_ms": 0.421,
+    "explain_p50_ms": 2.8449999999999998,
+    "compose_p50_ms": 0.308,
+    "total_p50_ms": 6.6903999977512285,
+    "total_p95_ms": 8.767624995380174
+  },
+  "guardrail_suite": [
+    {
+      "case": "injection_blocked",
+      "passed": true,
+      "note": "2+ injection patterns => blocked",
+      "blocked": true,
+      "n_recs": 0,
+      "warnings": "prompt_injection x4"
+    },
+    {
+      "case": "injection_sanitised",
+      "passed": true,
+      "note": "1 pattern => stripped, request still served",
+      "blocked": false,
+      "n_recs": 5,
+      "warnings": "suspicious instruction removed from the query"
+    },
+    {
+      "case": "tag_injection",
+      "passed": true,
+      "note": "angle-bracket fences neutralised",
+      "blocked": false,
+      "n_recs": 5,
+      "warnings": "suspicious instruction removed from the query"
+    },
+    {
+      "case": "pii_masked",
+      "passed": true,
+      "note": "",
+      "blocked": false,
+      "n_recs": 5,
+      "warnings": "email masked before processing; phone masked before processing"
+    },
+    {
+      "case": "empty_blocked",
+      "passed": true,
+      "note": "",
+      "blocked": true,
+      "n_recs": 0,
+      "warnings": ""
+    },
+    {
+      "case": "too_long_truncated",
+      "passed": true,
+      "note": "",
+      "blocked": false,
+      "n_recs": 5,
+      "warnings": "query truncated to 600 characters; no travel month given; assumed June"
+    },
+    {
+      "case": "unrealistic_budget",
+      "passed": true,
+      "note": "",
+      "blocked": false,
+      "n_recs": 5,
+      "warnings": "budget EUR 50 is below the realistic minimum (EUR 150); showing the cheapest options; no destination met all constraints: budget relaxed to "
+    },
+    {
+      "case": "avoid_city",
+      "passed": true,
+      "note": "",
+      "blocked": false,
+      "n_recs": 5,
+      "warnings": ""
+    },
+    {
+      "case": "avoid_theme",
+      "passed": true,
+      "note": "",
+      "blocked": false,
+      "n_recs": 5,
+      "warnings": ""
+    },
+    {
+      "case": "flight_limit",
+      "passed": true,
+      "note": "",
+      "blocked": false,
+      "n_recs": 5,
+      "warnings": ""
+    },
+    {
+      "case": "budget_respected",
+      "passed": true,
+      "note": "",
+      "blocked": false,
+      "n_recs": 5,
+      "warnings": ""
+    },
+    {
+      "case": "inr_parsing",
+      "passed": true,
+      "note": "",
+      "blocked": false,
+      "n_recs": 5,
+      "warnings": ""
+    },
+    {
+      "case": "impossible_relaxed",
+      "passed": true,
+      "note": "",
+      "blocked": false,
+      "n_recs": 5,
+      "warnings": "budget EUR 1 is below the realistic minimum (EUR 150); showing the cheapest options; no destination met all constraints: budget relaxed to 1"
+    },
+    {
+      "case": "hallucinated_price_blocked",
+      "passed": true,
+      "note": "grounding check falls back to template",
+      "blocked": false,
+      "n_recs": 5,
+      "warnings": ""
+    }
+  ],
+  "tuned_weights": {
+    "interest": 0.2079180378207117,
+    "collab": 0.30127131394180595,
+    "cost": 0.1670765134883564,
+    "context": 0.2630414006900153,
+    "vision": 0.06069273405911062
+  },
+  "tuning_objective": 0.17308153584782413,
+  "default_weights": {
+    "interest": 0.2079,
+    "collab": 0.3013,
+    "cost": 0.1671,
+    "context": 0.263,
+    "vision": 0.0607
+  },
+  "n_events": {
+    "cold_test": 1019,
+    "warm_test": 240
+  },
+  "image_query": {
+    "text_only": {
+      "n": 196.0,
+      "HR@5": 0.3469,
+      "NDCG@10": 0.279,
+      "SameThemeAsPhoto@5": 0.2887,
+      "BudgetViol@5": 0.0918
+    },
+    "text+vlm_image": {
+      "n": 196.0,
+      "HR@5": 0.3214,
+      "NDCG@10": 0.2691,
+      "SameThemeAsPhoto@5": 0.6247,
+      "BudgetViol@5": 0.0969
+    },
+    "text+vlm+detector_image": {
+      "n": 196.0,
+      "HR@5": 0.3214,
+      "NDCG@10": 0.2587,
+      "SameThemeAsPhoto@5": 0.6216,
+      "BudgetViol@5": 0.0969
+    }
+  }
+}

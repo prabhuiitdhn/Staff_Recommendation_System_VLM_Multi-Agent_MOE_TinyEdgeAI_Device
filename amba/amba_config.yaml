@@ -1,0 +1,120 @@
+# ============================================================================================
+#  Amba CV3 deployment configuration (Python port of vlm_amba_cfg.h)
+#  EVERYTHING you may need to change on the board / host lives in this one file.
+#  Precedence for paths:  environment variable  >  this file  >  built-in default
+# ============================================================================================
+
+# --- which runtime executes the three flexibins --------------------------------------------
+#   amba_sdk : the real Ambarella Python SDK on the board (needs the SDK installed in this interpreter)
+#   onnx_sim : host simulator. Runs the SAME three graphs with ONNX Runtime and emulates the static flexibin
+#              contract (1 token per run, fixed KV window, left-padded mask). Use it to test the port off-board.
+backend: onnx_sim
+
+# --- Amba SDK (used only when backend: amba_sdk) -----------------------------------------------
+sdk:
+  # Folder of the installed SDK. It is prepended to sys.path and (on Linux) LD_LIBRARY_PATH before the import.
+  # Leave "" if the SDK is already importable in this interpreter. Env override: AMBA_SDK_PATH
+  path: ""
+  # ASSUMED names - change them to whatever your SDK's Python binding really exports.
+  python_module: amba_flexidag          # the importable module that exposes the flexidag classes
+  class_name: AmbaFlexi                 # C++: afi::AmbaFlexi      (type of CBAmbaFwk::m_flexiObj)
+  cfg_class_name: AmbaFlexiCfg          # C++: afi::AmbaFlexiCfg   (type of CBAmbaFwk::flexi_cfg)
+  # Config-struct field names (C++ InitOne): batchSize_requested, alloc_input, flexibin_path, comp_name
+  cfg_fields:
+    batch: batchSize_requested
+    alloc_input: alloc_input
+    flexibin_path: flexibin_path
+    comp_name: comp_name
+  # Method names (C++: AmbaFlexiInit / AmbaFlexiRun / AmbaFlexiGetNn{Input,Output}BufInfo)
+  methods:
+    init: AmbaFlexiInit
+    run: AmbaFlexiRun
+    get_input: AmbaFlexiGetNnInputBufInfo
+    get_output: AmbaFlexiGetNnOutputBufInfo
+  buffer_attr: pBuffer                  # attribute of the buffer-info object that holds the CMA buffer
+  trigger_block: FD_TGR_MODE_BLOCK      # afi::flexidag_trigger_type_t::FD_TGR_MODE_BLOCK (blocking run)
+  trigger_enum: flexidag_trigger_type_t # enum class holding the trigger; "" = look the constant up on the module
+
+# --- files ----------------------------------------------------------------------------------
+# Board paths (what the C++ constants kVisionFlexibinPath ... pointed to). Env: VLM_FLEXIBIN_VISION / _EMBED / _DECODER,
+# VLM_TOKENIZER_JSON.
+paths:
+  vision_flexibin: /mnt/sd/vlm/vision_encoder.flexibin
+  embed_flexibin: /mnt/sd/vlm/embed_tokens.flexibin
+  decoder_flexibin: /mnt/sd/vlm/decoder_model_merged.flexibin
+  tokenizer_json: /mnt/sd/vlm/tokenizer.json   # host (CPU) tokenizer; on this PC: <models>/vlm/SmolVLM-256M-Instruct/tokenizer.json
+
+# Host simulator inputs (used only when backend: onnx_sim). Env: AMBA_SIM_MODEL_DIR
+sim:
+  model_dir: D:/innovation/FDE_agenticVLM/models/vlm/SmolVLM-256M-Instruct   # folder with onnx/ and tokenizer.json
+  vision_variant: ""          # onnx/vision_encoder{variant}.onnx
+  embed_variant: "_int8"      # onnx/embed_tokens{variant}.onnx
+  decoder_variant: "_q4"      # onnx/decoder_model_merged{variant}.onnx
+  intra_threads: 0
+  use_model_tokenizer: true   # true: take tokenizer.json from model_dir instead of paths.tokenizer_json
+
+# --- SmolVLM-256M-Instruct geometry (must match how the flexibins were compiled) -------------
+model:
+  image_size: 512
+  image_tokens: 64
+  hidden: 576
+  vocab: 49280
+  layers: 30
+  kv_heads: 3
+  head_dim: 64
+  # Decoder flexibin = one static graph: 1 token per run, fixed KV window.
+  #   past_key_values.* [1,kv_heads,max_past,head_dim]   attention_mask [1,max_past+1]
+  # prompt (~82 tokens) + generated tokens must fit in max_past.
+  max_past: 256
+  # true : present.* is the full cache [1,kv_heads,max_past+1,head_dim] (what the ONNX graph emits)
+  # false: present.* only holds the new token [1,kv_heads,1,head_dim]
+  present_is_full_cache: true
+  image_mean: [0.5, 0.5, 0.5]
+  image_std: [0.5, 0.5, 0.5]
+  image_token_text: "<image>"
+  stop_token_text: "<end_of_utterance>"
+
+# --- flexibin tensor dtypes (must match the compiled graphs) ------------------------------------
+dtypes:
+  token_id: int64        # int64 | int32 | uint16
+  mask: int64            # int64 | int8
+  position: int64        # int64 | int8  (int8 only valid while position <= 127)
+
+# --- tensor order inside each flexibin (verify against the flexibin shapes json) -----------------
+tensors:
+  vision:
+    in_pixels: 0         # float32 [1,1,3,512,512]
+    in_pixel_mask: 1     # bool    [1,1,512,512], all ones
+    out_features: 0      # float32 [1,64,576]
+  embed:
+    in_ids: 0            # [1,1]
+    out_embeds: 0        # float32 [1,1,576]
+  decoder:
+    in_embeds: 0         # float32 [1,1,576]
+    in_mask: 1           # [1,max_past+1]
+    in_pos: 2            # [1,1]
+    in_past_base: 3      # past_key_values.<L>.key = base+2L, .value = base+2L+1
+    out_logits: 0        # float32 [1,1,vocab]
+    out_present_base: 1  # present.<L>.key = base+2L, .value = base+2L+1
+
+# --- latency-aware decision layer (see decision_router.py) ---------------------------------------
+decision:
+  budgets_ms:            # per-stage budgets used by the router and reported in the timings
+    detector: 60
+    vision: 400
+    first_token: 900
+    per_token: 120
+  max_new_tokens:        # answer length per severity: shorter answers = lower latency
+    critical: 0          # 0 = act on the detector alone, never wait for the VLM
+    high: 12
+    medium: 32
+    low: 0               # 0 = skip the VLM entirely
+  severity_rules:        # detector label -> severity points (the highest rule wins)
+    person: 2
+    bicycle: 2
+    car: 3
+    truck: 3
+    bus: 3
+    motorcycle: 3
+    fire hydrant: 1
+    traffic light: 1

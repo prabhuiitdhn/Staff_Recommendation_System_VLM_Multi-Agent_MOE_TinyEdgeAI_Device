@@ -1,0 +1,6 @@
+2026-12-23 19:23:36,875 | INFO    | httpx                  | HTTP Request: GET https://raw.githubusercontent.com/csailvision/places365/master/categories_places365.txt "HTTP/1.1 200 OK"
+2026-12-23 19:23:38,209 | INFO    | httpx                  | HTTP Request: GET https://data.csail.mit.edu/places/places365/filelist_places365-standard.tar "HTTP/1.1 200 OK"
+2026-12-23 19:23:56,074 | INFO    | data.real_places       | val labels: 36500, mapped classes: 74
+2026-12-23 19:23:57,391 | INFO    | httpx                  | HTTP Request: GET https://data.csail.mit.edu/places/places365/val_256.tar "HTTP/1.1 206 Partial Content"
+2026-12-23 19:24:14,907 | INFO    | data.real_places       | range ended (ReadError)
+2026-12-23 19:24:14,907 | INFO    | data.real_places       | kept per theme: {'beach': 40, 'culture': 40, 'nightlife': 40, 'nature': 40, 'food': 40, 'adventure': 40, 'shopping': 40, 'family': 40}

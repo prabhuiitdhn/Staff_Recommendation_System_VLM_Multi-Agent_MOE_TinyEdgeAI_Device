@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+logs/
+outputs/
+data/generated/
+data/real/
+data/input_image_reference/
+.git/
+.pytest_cache/

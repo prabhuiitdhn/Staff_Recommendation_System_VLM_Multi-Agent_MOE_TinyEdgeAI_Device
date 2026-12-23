@@ -1,0 +1,28 @@
+{
+  "model_files_mb": {
+    "yolox_tiny.onnx": 19.3,
+    "vision_encoder.onnx": 357.0,
+    "embed_tokens_int8.onnx": 27.1,
+    "decoder_model_merged_q4.onnx": 82.6
+  },
+  "model_total_mb": 486.0,
+  "load_s": {
+    "yolox": 0.2,
+    "smolvlm": 6.18
+  },
+  "process_mb": {
+    "before_models": 53,
+    "after_load": 879,
+    "peak": 1358
+  },
+  "median_ms_per_photo": {
+    "yolox_detect": 90.5,
+    "vlm_caption_40tok": 1623.8,
+    "vlm_place_8tok": 310.9,
+    "vlm_theme_4tok": 283.8
+  },
+  "photos": 3,
+  "cpu_threads": 16,
+  "note": "CPU only, ONNX Runtime, fp32 vision encoder + int8 embeddings + q4 decoder; desktop CPU, not a phone.",
+  "median_ms_full_photo_analysis": 2309.0
+}
