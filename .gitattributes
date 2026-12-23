@@ -1,0 +1,4 @@
+models/vlm/SmolVLM-256M-Instruct/onnx/vision_encoder.onnx filter=lfs diff=lfs merge=lfs -text
+models/vlm/SmolVLM-256M-Instruct/onnx/embed_tokens_int8.onnx filter=lfs diff=lfs merge=lfs -text
+models/vlm/SmolVLM-256M-Instruct/onnx/decoder_model_merged_q4.onnx filter=lfs diff=lfs merge=lfs -text
+models/detector/yolox_tiny.onnx filter=lfs diff=lfs merge=lfs -text

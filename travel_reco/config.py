@@ -111,6 +111,14 @@ def _abs(p: str) -> Path:
     return path if path.is_absolute() else ROOT / path
 
 
+def _resolve_models_dir(vlm) -> str:
+    """Configured folder first (e.g. D:/.../models); if it has no VLM, fall back to the repo's own models/ folder."""
+    configured = _abs(vlm.models_dir)
+    if (configured / vlm.vlm_dir).exists() or not (ROOT / "models" / vlm.vlm_dir).exists():
+        return str(configured)
+    return str(ROOT / "models")
+
+
 def _merge(obj: Any, values: Dict[str, Any]) -> None:
     for f in fields(obj):
         if f.name not in values:
@@ -137,6 +145,7 @@ def load_settings(path: str | None = None) -> Settings:
     s.vlm.backend = os.getenv("TRAVEL_RECO_VLM_BACKEND", s.vlm.backend)
     s.vlm.detector_backend = os.getenv("TRAVEL_RECO_DETECTOR_BACKEND", s.vlm.detector_backend)
     s.vlm.models_dir = os.getenv("TRAVEL_RECO_MODELS_DIR", s.vlm.models_dir)
+    s.vlm.models_dir = _resolve_models_dir(s.vlm)
     s.vlm.allow_huggingface = os.getenv("TRAVEL_RECO_ALLOW_HF", str(s.vlm.allow_huggingface)).lower() in ("1", "true", "yes")
     s.data.image_source = os.getenv("TRAVEL_RECO_IMAGE_SOURCE", s.data.image_source)
     if s.data.image_source == "real":                    # real photos -> real on-device models for the catalogue too

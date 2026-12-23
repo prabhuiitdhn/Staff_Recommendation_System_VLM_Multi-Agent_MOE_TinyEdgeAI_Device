@@ -5,11 +5,14 @@ __pycache__/
 .vscode/
 *.egg-info/
 
-# model weights are never committed (set vlm.models_dir in configs/default.yaml)
-*.onnx
+# model weights: only the 4 files the project needs are allowed under models/ (stored with Git LFS, see models/README.md)
 *.flexibin
 *.safetensors
-models/
+*.onnx
+!models/vlm/SmolVLM-256M-Instruct/onnx/vision_encoder.onnx
+!models/vlm/SmolVLM-256M-Instruct/onnx/embed_tokens_int8.onnx
+!models/vlm/SmolVLM-256M-Instruct/onnx/decoder_model_merged_q4.onnx
+!models/detector/yolox_tiny.onnx
 
 # real photos: your own reference photos and the Places365 sample (separate licences) stay local
 data/input_image_reference/*
